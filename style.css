@@ -1,0 +1,259 @@
+/* ==========================================
+STYLE CSS - OCCUPY COFFEE
+   ========================================== */
+
+/* --- SCROLLBAR --- */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.3); border-radius: 10px; }
+.scrollable-text::-webkit-scrollbar { width: 5px; }
+.scrollable-text::-webkit-scrollbar-track { background: transparent; }
+.scrollable-text::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.4); border-radius: 10px; }
+.scrollable-text::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.8); }
+
+body.gallery-body {
+    margin: 0; padding: 0; background: linear-gradient(rgba(170, 10, 10, 0.85), rgba(100, 0, 0, 0.95)), url('bg-kopi.jpg') center/cover no-repeat;
+    background-color: #8a0000; height: 100vh; overflow: hidden; font-family: 'Times New Roman', serif;
+    color: white; display: flex; flex-direction: column;
+}
+
+/* --- PERBAIKAN BIAR GAK LAG/STUCK (HARDWARE ACCELERATION) --- */
+* { will-change: transform, opacity; }
+
+/* ==========================================
+ANIMASI INDEX (HOME) - PAKAI KEYFRAMES 
+   ========================================== */
+/* 1. Animasi MASUK Home (Dari pojok meluncur ke tengah) */
+#flyTitle { animation: inTitle 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+@keyframes inTitle { 0% { transform: translate(-35vw, -40vh) scale(0.3); opacity: 0; filter: blur(15px); } 100% { transform: translate(0, 0) scale(1); opacity: 1; filter: blur(0); } }
+
+#flyTagline { animation: inTag 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards; animation-delay: 0.1s; opacity: 0; }
+@keyframes inTag { 0% { transform: translateX(-20vw); opacity: 0; filter: blur(15px); } 100% { transform: translateX(0); opacity: 0.8; filter: blur(0); } }
+
+#flyNav { animation: inNav 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+@keyframes inNav { 0% { transform: translate(30vw, -45vh) scale(0.8); opacity: 0; } 100% { transform: translate(0, 0) scale(1); opacity: 1; } }
+
+#flySocial { animation: inSoc 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+@keyframes inSoc { 0% { transform: translate(-25vw, -45vh) scale(0.7); opacity: 0; } 100% { transform: translate(0, 0) scale(1); opacity: 1; } }
+
+#flyLogo { animation: inLogo 0.8s ease forwards; }
+@keyframes inLogo { 0% { opacity: 0; } 100% { opacity: 1; } }
+
+/* 2. Animasi KELUAR Home (Menyebar ke atas & pojok) */
+body.fly-away #flyTitle { animation: outTitle 0.6s forwards !important; }
+@keyframes outTitle { to { transform: translate(-35vw, -40vh) scale(0.3); opacity: 0; filter: blur(15px); } }
+
+body.fly-away #flyTagline { animation: outTag 0.6s forwards !important; }
+@keyframes outTag { to { transform: translateX(-20vw); opacity: 0; filter: blur(15px); } }
+
+body.fly-away #flyNav { animation: outNav 0.6s forwards !important; }
+@keyframes outNav { to { transform: translate(30vw, -45vh) scale(0.8); opacity: 0; } }
+
+body.fly-away #flySocial { animation: outSoc 0.6s forwards !important; }
+@keyframes outSoc { to { transform: translate(-25vw, -45vh) scale(0.7); opacity: 0; } }
+
+body.fly-away #flyLogo { animation: outLogo 0.6s forwards !important; }
+@keyframes outLogo { to { opacity: 0; } }
+
+/* ==========================================
+ANIMASI HALAMAN LAIN (ABOUT, MENU, DLL)
+   ========================================== */
+.fade-blur-in { animation: blurToClear 0.8s forwards; animation-delay: 0.1s; opacity: 0; }
+@keyframes blurToClear { 0% { opacity: 0; filter: blur(15px); transform: translateY(20px); } 100% { opacity: 1; filter: blur(0); transform: translateY(0); } }
+
+.anim-title-drop { animation: dropBlur 0.8s forwards; opacity: 0; }
+@keyframes dropBlur { 0% { opacity: 0; filter: blur(15px); transform: translateY(-40px); } 100% { opacity: 1; filter: blur(0); transform: translateY(0); } }
+
+.anim-slide-left { animation: slideInLeft 0.8s forwards; opacity: 0; }
+@keyframes slideInLeft { 0% { opacity: 0; transform: translateX(-40vw); filter: blur(15px); } 100% { opacity: 1; transform: translateX(0); filter: blur(0); } }
+
+.anim-slide-right { animation: slideInRight 0.8s forwards; opacity: 0; }
+@keyframes slideInRight { 0% { opacity: 0; transform: translateX(40vw); filter: blur(15px); } 100% { opacity: 1; transform: translateX(0); filter: blur(0); } }
+
+.anim-fade-blur { animation: justBlur 1s forwards; animation-delay: 0.2s; opacity: 0; }
+@keyframes justBlur { 0% { opacity: 0; filter: blur(15px); } 100% { opacity: 1; filter: blur(0); } }
+
+/* ==========================================
+ANIMASI KELUAR HALAMAN LAIN
+   ========================================== */
+/* 1. Keluar ke halaman selain Home (Naik ke Atas) */
+body.leave-page .exit-anim,
+body.leave-page .fade-blur-in { 
+    animation: pageLeaveUp 0.5s forwards !important; 
+}
+@keyframes pageLeaveUp { to { opacity: 0; filter: blur(15px); transform: translateY(-40px) scale(0.95); } }
+
+/* 2. Keluar balik ke Home (Turun ke Bawah) */
+body.leave-down .exit-anim,
+body.leave-down .fade-blur-in,
+body.leave-down .anim-title-drop,
+body.leave-down .anim-slide-left,
+body.leave-down .anim-slide-right,
+body.leave-down .anim-fade-blur {
+    animation: pageLeaveDown 0.5s forwards !important; 
+}
+@keyframes pageLeaveDown { to { opacity: 0; filter: blur(15px); transform: translateY(50px) scale(0.95); } }
+
+/* ==========================================
+DESAIN ELEMEN SPESIFIK KARTU & GALERI
+   ========================================== */
+.menu-card { width: 140px; height: 170px; border-radius: 12px; overflow: hidden; position: relative; cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+.menu-card:hover { transform: translateY(-8px); box-shadow: 0 15px 25px rgba(0,0,0,0.5); }
+.menu-card img { width: 100%; height: 100%; object-fit: contain; background: rgba(0, 0, 0, 0.3); }
+.menu-label { position: absolute; bottom: 0; width: 100%; background: rgba(138, 0, 0, 0.85); backdrop-filter: blur(5px); text-align: center; padding: 8px 0; font-size: 0.8rem; letter-spacing: 1px; border-top: 1px solid rgba(255,255,255,0.2); }
+.menu-list-container { display: flex; justify-content: space-between; width: 85%; max-width: 1000px; margin-top: 25px; gap: 30px; }
+.menu-column { flex: 1; }
+.menu-category { font-size: 1.2rem; letter-spacing: 3px; text-transform: uppercase; border-bottom: 1px solid rgba(255,255,255,0.3); padding-bottom: 5px; margin-bottom: 10px; text-align: center; font-weight: normal; }
+.menu-item-row { display: flex; justify-content: space-between; font-size: 0.75rem; margin-bottom: 6px; opacity: 0.9; letter-spacing: 0.5px; }
+.menu-item-row span:nth-child(2) { font-style: italic; }
+.menu-desc { font-size: 0.6rem; opacity: 0.6; display: block; margin-top: -4px; margin-bottom: 6px; }
+
+.content-wrapper { display: flex; flex-grow: 1; padding: 20px 50px 30px 50px; gap: 30px; height: calc(100vh - 120px); box-sizing: border-box; }
+.gallery-section { flex: 2; display: flex; flex-direction: column; }
+.gallery-header { text-align: center; margin-bottom: 20px; background: rgba(255,255,255,0.05); backdrop-filter: blur(5px); padding: 15px; border-radius: 15px; border: 1px solid rgba(255,255,255,0.1); }
+.gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; overflow-y: auto; padding-right: 10px; }
+.gallery-item { width: 100%; height: 160px; border-radius: 12px; overflow: hidden; border: 2px solid rgba(255,255,255,0.2); transition: 0.3s; cursor: pointer; }
+.gallery-item:hover { transform: scale(1.03); border-color: rgba(255,255,255,0.8); box-shadow: 0 10px 20px rgba(0,0,0,0.5); }
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; }
+.comment-section { flex: 1; background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 15px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+.comment-header { padding: 15px; border-bottom: 1px solid rgba(255,255,255,0.1); text-align: center; font-size: 1.2rem; letter-spacing: 2px; background: rgba(0,0,0,0.2); }
+.comment-list { flex-grow: 1; overflow-y: auto; padding: 15px; display: flex; flex-direction: column; gap: 15px; }
+.comment-box { background: rgba(0,0,0,0.3); padding: 12px; border-radius: 10px; font-family: sans-serif; position: relative; }
+.comment-author { font-weight: bold; font-size: 0.85rem; color: #ffcccc; margin-bottom: 5px; }
+.comment-text { font-size: 0.9rem; margin: 0 0 10px 0; line-height: 1.4; opacity: 0.9; }
+.comment-actions { display: flex; gap: 15px; font-size: 0.75rem; opacity: 0.7; }
+.action-btn { cursor: pointer; transition: 0.2s; }
+.action-btn:hover { opacity: 1; color: white; }
+.reply-box { margin-top: 10px; margin-left: 20px; padding-left: 10px; border-left: 2px solid rgba(255,255,255,0.2); }
+.input-area { padding: 15px; background: rgba(0,0,0,0.3); border-top: 1px solid rgba(255,255,255,0.1); }
+.custom-input { width: 100%; padding: 10px; box-sizing: border-box; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); color: white; border-radius: 8px; font-family: inherit; margin-bottom: 10px; outline: none; }
+.custom-input::placeholder { color: rgba(255,255,255,0.5); }
+.custom-btn { width: 100%; padding: 10px; background: transparent; color: white; border: 1px solid white; border-radius: 8px; cursor: pointer; font-family: inherit; letter-spacing: 1px; transition: 0.3s; }
+.custom-btn:hover { background: white; color: #8a0000; }
+.hidden { display: none !important; }
+
+.team-card { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 15px; width: 170px; padding: 25px 15px; text-align: center; cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease; box-shadow: 0 8px 20px rgba(0,0,0,0.2); position: relative; }
+.team-card:hover { transform: translateY(-10px); box-shadow: 0 15px 25px rgba(0,0,0,0.4); background: rgba(255, 255, 255, 0.1); }
+.ig-link { position: absolute; top: 15px; right: 15px; z-index: 10; }
+.ig-link img { width: 22px !important; height: 22px !important; border-radius: 0 !important; border: none !important; margin: 0 !important; object-fit: contain !important; opacity: 0.5; transition: opacity 0.3s ease, transform 0.2s ease; }
+.ig-link:hover img { opacity: 1; transform: scale(1.1); }
+.team-card > img { width: 90px; height: 90px; border-radius: 50%; object-fit: cover; border: 3px solid rgba(255, 255, 255, 0.5); margin-bottom: 15px; }
+.team-name { font-size: 1.1rem; font-weight: bold; letter-spacing: 1px; margin: 0 0 5px 0; }
+.team-position { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; opacity: 0.7; margin: 0; }
+.ktp-modal { display: flex; gap: 25px; width: 600px; background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(15px); border-radius: 20px; padding: 30px; border: 1px solid rgba(255, 255, 255, 0.3); box-shadow: 0 15px 35px rgba(0,0,0,0.5); transform: scale(0.8); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; }
+.ktp-img-container { flex: 0.8; display: flex; align-items: center; justify-content: center; }
+.ktp-img-container img { width: 100%; height: 260px; object-fit: cover; border-radius: 12px; border: 2px solid rgba(255,255,255,0.4); }
+.ktp-info-container { flex: 1.2; display: flex; flex-direction: column; justify-content: center; text-align: left; }
+.ktp-row { margin-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 5px; }
+.ktp-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 2px; opacity: 0.6; margin-bottom: 2px; display: block; }
+.ktp-value { font-size: 1.1rem; letter-spacing: 1px; font-weight: bold; }
+/* ==========================================
+CUSTOM POP-UP MODAL (EDIT & DELETE)
+   ========================================== */
+.custom-popup {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    background: rgba(0,0,0,0.6); backdrop-filter: blur(8px);
+    display: flex; justify-content: center; align-items: center; z-index: 9999;
+    opacity: 0; visibility: hidden; transition: 0.3s ease;
+}
+.custom-popup.show { opacity: 1; visibility: visible; }
+.popup-box {
+    background: rgba(138, 0, 0, 0.95); border: 1px solid rgba(255,255,255,0.2);
+    padding: 25px; border-radius: 12px; width: 320px; text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.8); transform: scale(0.8); transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.custom-popup.show .popup-box { transform: scale(1); }
+/* ==========================================
+   📱 OBAT RESPONSIVE HP (Max Width: 768px)
+   ========================================== */
+@media (max-width: 768px) {
+    /* 1. LEPAS GEMBOK LAYAR BIAR BISA DI-SCROLL */
+    body, body.gallery-body {
+        height: auto !important;
+        min-height: 100vh;
+        overflow-y: auto !important; /* Biar bisa scroll ke bawah */
+        overflow-x: hidden; /* Anti geser kiri-kanan */
+        padding-bottom: 20px; 
+        justify-content: flex-start !important;
+    }
+
+    /* 2. RAPIKAN HEADER (Logo, Judul, Sosmed, Navigasi) */
+    div[style*="padding: 25px 30px"] { /* Bungkus header utama */
+        flex-direction: column;
+        padding: 15px !important;
+        gap: 15px;
+    }
+    div[style*="height: 60px"] { /* Logo & Tulisan Occupy */
+        height: auto !important;
+        flex-direction: column;
+        text-align: center;
+        border-right: none !important;
+        padding-right: 0 !important;
+    }
+    div[style*="gap: 20px; font-weight: bold"] { /* Navigasi antar halaman */
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px !important;
+        font-size: 0.7rem !important;
+    }
+
+    /* 3. HALAMAN HOME (INDEX) */
+    #flyLogo { position: static !important; margin: 20px auto; }
+    h1 { font-size: 3.5rem !important; letter-spacing: 6px !important; }
+    #flyTagline { font-size: 1rem !important; padding: 0 15px; margin-bottom: 30px !important; }
+    #flyNav { flex-wrap: wrap; justify-content: center; gap: 15px !important; font-size: 0.85rem !important; }
+    #flySocial { margin-bottom: 30px; }
+
+    /* 4. HALAMAN ABOUT */
+    div[style*="width: 65%"] { 
+        width: 90% !important; 
+        flex-direction: column !important; 
+        height: auto !important; 
+    }
+    .scrollable-text { padding-right: 0 !important; overflow: visible !important; }
+
+    /* 5. HALAMAN MENU */
+    div[style*="gap: 30px"] { /* Best Seller Box */
+        flex-wrap: wrap; 
+        justify-content: center; 
+        gap: 15px !important; 
+    }
+    .menu-card { width: 140px !important; } /* Paksa ukuran kartu best seller */
+    .menu-list-container { 
+        flex-direction: column; 
+        width: 90% !important; 
+        gap: 30px !important; 
+        margin-top: 30px !important;
+    }
+    .menu-column { width: 100%; }
+
+    /* 6. HALAMAN GALLERY & GUESTBOOK */
+    .content-wrapper { 
+        flex-direction: column; 
+        height: auto !important; 
+        padding: 15px !important; 
+    }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); padding-right: 0; }
+    .gallery-item { height: 130px; }
+    .comment-section { min-height: 500px; margin-top: 20px; }
+
+    /* 7. HALAMAN OUR TEAM */
+    div[style*="max-width: 1100px"] { gap: 15px !important; padding: 0 10px; }
+    .team-card { width: 140px; padding: 15px 10px; }
+
+    /* 8. MODAL POPUP (KTP & DETAIL KOPI) */
+    #modalBox, .ktp-modal {
+        flex-direction: column !important;
+        width: 85% !important;
+        height: auto !important;
+        padding: 20px !important;
+    }
+    #detailImg, .ktp-img-container img { height: 200px !important; width: 100% !important; }
+
+    /* 9. TULISAN ALAMAT DI BAWAH (FOOTER) */
+    div[style*="position: absolute; bottom"] {
+        position: relative !important; 
+        margin-top: 40px; 
+        margin-bottom: 10px;
+    }
+}
