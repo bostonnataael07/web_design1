@@ -1,0 +1,100 @@
+<head>
+    <link rel="icon" type="image/jpeg" href="logo.jpeg">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - OCCUPY COFFEE</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body style="
+    margin: 0; padding: 0; background: linear-gradient(rgba(170, 10, 10, 0.85), rgba(100, 0, 0, 0.95)), url('bg-kopi.jpg') center/cover no-repeat;
+    background-color: #8a0000; height: 100vh; overflow: hidden; font-family: 'Times New Roman', serif;
+    color: white; display: flex; flex-direction: column;
+">
+
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: 25px 30px 0 50px; position: relative; z-index: 10;">
+        <div style="display: flex; align-items: center; gap: 15px; height: 60px;">
+            <img src="logo.jpeg" alt="Logo" style="height: 100%; width: auto; object-fit: contain;">
+            <div style="display: flex; flex-direction: column; justify-content: center; height: 100%; border-right: 1px solid rgba(255,255,255,0.5); padding-right: 15px;">
+                <h1 style="margin: 0; font-size: 1.6rem; letter-spacing: 3px; font-weight: normal; line-height: 1;">OCCUPY</h1>
+                <p style="margin: 5px 0 0 0; font-size: 0.85rem; letter-spacing: 2px; line-height: 1;">coffee</p>
+            </div>
+            <div style="display: flex; justify-content: center; gap: 25px; align-items: center; padding-left: 10px;">
+                <a href="https://www.instagram.com/occupy_coffee/" target="_blank" style="transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'"><img src="ig.png" alt="Instagram" style="width: 22px; height: 22px; border-radius: 5px;"></a>
+                <a href="https://www.facebook.com/share/1S7cgUZ14W/" target="_blank" style="transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'"><img src="fb.png" alt="Facebook" style="width: 22px; height: 22px; border-radius: 5px;"></a>
+                <a href="https://www.tiktok.com/@occupy_coffee" target="_blank" style="transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'"><img src="tiktok.png" alt="TikTok" style="width: 22px; height: 22px; border-radius: 5px;"></a>
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 20px; font-weight: bold; letter-spacing: 1.5px; font-size: 0.8rem; text-transform: uppercase;">
+            <a onclick="goToPage('index.html')" style="text-decoration: none; color: white; cursor: pointer; border-bottom: 1px solid transparent; transition: 0.3s;" onmouseover="this.style.borderColor='white'" onmouseout="this.style.borderColor='transparent'">Home</a>
+            <a onclick="goToPage('about.html')" style="text-decoration: none; color: white; cursor: pointer; border-bottom: 1px solid transparent; transition: 0.3s;" onmouseover="this.style.borderColor='white'" onmouseout="this.style.borderColor='transparent'">About</a>
+            <a onclick="goToPage('menu.html')" style="text-decoration: none; color: white; cursor: pointer; border-bottom: 1px solid transparent; transition: 0.3s;" onmouseover="this.style.borderColor='white'" onmouseout="this.style.borderColor='transparent'">Menu</a>
+            <a onclick="goToPage('gallery.html')" style="text-decoration: none; color: white; cursor: pointer; border-bottom: 1px solid white;">Gallery</a>
+            <a onclick="goToPage('team.html')" style="text-decoration: none; color: white; cursor: pointer; border-bottom: 1px solid transparent; transition: 0.3s;" onmouseover="this.style.borderColor='white'" onmouseout="this.style.borderColor='transparent'">Our Team</a>
+        </div>
+    </div>
+
+    <div class="content-wrapper fade-blur-in exit-anim">
+        
+        <div class="gallery-section" style="position: relative;">
+            <div class="gallery-header">
+                <h2 style="margin: 0; font-size: 2.5rem; letter-spacing: 5px; font-weight: normal;">VISUAL SPACE</h2>
+                <p style="margin: 5px 0 0 0; font-size: 1rem; opacity: 0.8;">Sudut kenyamanan dan momen berharga di Occupy</p>
+            </div>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item" onclick="openGalleryModal('gallery 1.jpeg')"><img src="gallery 1.jpeg" alt="Gallery 1"></div>
+                <div class="gallery-item" onclick="openGalleryModal('gallery 2.jpeg')"><img src="gallery 2.jpeg" alt="Gallery 2"></div>
+                <div class="gallery-item" onclick="openGalleryModal('gallery 3.jpeg')"><img src="gallery 3.jpeg" alt="Gallery 3"></div>
+                <div class="gallery-item" onclick="openGalleryModal('gallery 4.jpg')"><img src="gallery 4.jpg" alt="Gallery 4"></div>
+                <div class="gallery-item" onclick="openGalleryModal('gallery 5.jpg')"><img src="gallery 5.jpg" alt="Gallery 5"></div>
+                <div class="gallery-item" onclick="openGalleryModal('gallery 6.jpg')"><img src="gallery 6.jpg" alt="Gallery 6"></div>
+                <div class="gallery-item" onclick="openGalleryModal('gallery 7.jpg')"><img src="gallery 7.jpg" alt="Gallery 7"></div>
+                <div class="gallery-item" onclick="openGalleryModal('gallery 8.jpg')"><img src="gallery 8.jpg" alt="Gallery 8"></div>
+                <div class="gallery-item" onclick="openGalleryModal('gallery 9.jpg')"><img src="gallery 9.jpg" alt="Gallery 9"></div>
+            </div>
+
+            <div id="zoomGalleryModal" style="
+                opacity: 0; visibility: hidden; transition: opacity 0.4s ease, visibility 0.4s ease;
+                position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+                background: rgba(40, 0, 0, 0.85); backdrop-filter: blur(10px); 
+                z-index: 999; display: flex; align-items: center; justify-content: center;
+                border-radius: 15px; border: 1px solid rgba(255,255,255,0.2);
+            ">
+                <button onclick="closeGalleryModal()" style="position: absolute; top: 15px; right: 20px; background: none; border: none; color: white; font-size: 2.5rem; cursor: pointer; transition: 0.3s; z-index: 1000;" onmouseover="this.style.color='#ffcccc'" onmouseout="this.style.color='white'">&times;</button>
+                <img id="zoomGalleryImg" src="" style="
+                    max-width: 90%; max-height: 90%; border-radius: 12px; 
+                    box-shadow: 0 10px 40px rgba(0,0,0,0.8); border: 2px solid rgba(255,255,255,0.4);
+                    transform: scale(0.8); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); object-fit: contain;
+                ">
+            </div>
+        </div>
+
+        <div class="comment-section">
+            <div class="comment-header">GUESTBOOK</div>
+            <div class="comment-list" id="commentList"></div>
+            <div class="input-area">
+                <div id="authArea">
+                    <input type="text" id="usernameInput" class="custom-input" placeholder="Create your name to comment...">
+                    <button class="custom-btn" onclick="saveName()">SAVE NAME</button>
+                </div>
+                <div id="postArea" class="hidden">
+                    <div style="font-size: 0.8rem; margin-bottom: 8px; opacity: 0.8;">
+                        Posting as: <b id="displayName" style="color: #ffcccc;"></b> 
+                        <span style="cursor:pointer; text-decoration:underline; margin-left:10px;" onclick="changeName()">(Change)</span>
+                    </div>
+                    <input type="text" id="commentInput" class="custom-input" placeholder="Tulis kesan / komentar...">
+                    <button class="custom-btn" onclick="postComment()">KIRIM KOMENTAR</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div style="position: absolute; bottom: 10px; width: 100%; text-align: center; font-size: 0.75rem; letter-spacing: 1px; opacity: 0.8; z-index: 10;">
+        Jl. Sei Serayu No. 94, Babura Sunggal, Medan | Buka Setiap Hari: 13:00 - 23:59
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

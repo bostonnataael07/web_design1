@@ -1,0 +1,72 @@
+<head>
+    <link rel="icon" type="image/jpeg" href="logo.jpeg">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OCCUPY COFFEE</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body style="
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(to bottom, #a00000, #5a0000);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Times New Roman', serif;
+    color: white;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+">
+
+    <div id="flyLogo" class="fly-item" style="position: absolute; top: 40px; left: 40px;">
+        <img src="logo.jpeg" alt="Logo" style="width: 130px; height: auto;">
+    </div>
+
+    <div style="margin-top: -50px;">
+        
+        <div id="flyTitle" class="fly-item" style="margin-bottom: 30px;">
+            <h1 style="font-size: 6rem; letter-spacing: 18px; margin: 0; font-weight: normal; line-height: 1;">
+                OCCUPY
+            </h1>
+            <p style="font-size: 1.5rem; letter-spacing: 10px; margin: 15px 0 0 0; text-transform: uppercase; opacity: 0.9;">
+                COFFEE & SPACE
+            </p>
+        </div>
+
+        <p id="flyTagline" class="fly-item" style="font-size: 1.4rem; font-style: italic; letter-spacing: 3px; margin-bottom: 60px; opacity: 0.8;">
+            high quality coffee, beans, and house-made vibes
+        </p>
+
+        <div id="flyNav" class="fly-item" style="display: flex; gap: 50px; font-weight: bold; letter-spacing: 4px; font-size: 1.2rem; margin-bottom: 50px; text-transform: uppercase;">
+            <a onclick="goToPage('index.html')" style="text-decoration: none; color: white; cursor: pointer; border-bottom: 1px solid transparent; transition: 0.3s;" onmouseover="this.style.borderColor='white'" onmouseout="this.style.borderColor='transparent'">Home</a>
+            
+            <a onclick="goToPage('about.html')" style="text-decoration: none; color: white; cursor: pointer; border-bottom: 1px solid transparent; transition: 0.3s;" onmouseover="this.style.borderColor='white'" onmouseout="this.style.borderColor='transparent'">About</a>
+            
+            <a onclick="goToPage('menu.html')" style="text-decoration: none; color: white; cursor: pointer; border-bottom: 1px solid transparent; transition: 0.3s;" onmouseover="this.style.borderColor='white'" onmouseout="this.style.borderColor='transparent'">Menu</a>
+            
+            <a onclick="goToPage('gallery.html')" style="text-decoration: none; color: white; cursor: pointer; border-bottom: 1px solid transparent; transition: 0.3s;" onmouseover="this.style.borderColor='white'" onmouseout="this.style.borderColor='transparent'">Gallery</a>
+            
+            <a onclick="goToPage('team.html')" style="text-decoration: none; color: white; cursor: pointer; border-bottom: 1px solid transparent; transition: 0.3s;" onmouseover="this.style.borderColor='white'" onmouseout="this.style.borderColor='transparent'">Our Team</a>
+        </div>
+
+        <div id="flySocial" class="fly-item" style="display: flex; justify-content: center; gap: 25px; align-items: center;">
+            <a href="https://www.instagram.com/occupy_coffee?igsh=a2huemJ2NjZpb3Vu" target="_blank" style="transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'">
+                <img src="ig.png" alt="Instagram" style="width: 35px; height: 35px; border-radius: 8px;">
+            </a>
+            <a href="https://www.facebook.com/share/1S7cgUZ14W/" target="_blank" style="transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'">
+                <img src="fb.png" alt="Facebook" style="width: 35px; height: 35px; border-radius: 8px;">
+            </a>
+            <a href="https://www.tiktok.com/@occupy_coffee?_r=1&_t=ZS-961XD6HQbkS" target="_blank" style="transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'">
+                <img src="tiktok.png" alt="TikTok" style="width: 35px; height: 35px; border-radius: 8px;">
+            </a>
+        </div>
+        
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

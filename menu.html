@@ -1,0 +1,134 @@
+<head>
+    <link rel="icon" type="image/jpeg" href="logo.jpeg">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - OCCUPY COFFEE</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body style="
+    margin: 0; padding: 0; background: linear-gradient(rgba(170, 10, 10, 0.85), rgba(100, 0, 0, 0.95)), url('bg-kopi.jpg') center/cover no-repeat;
+    background-color: #8a0000; height: 100vh; overflow: hidden; font-family: 'Times New Roman', serif;
+    color: white; display: flex; flex-direction: column; position: relative;
+">
+
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: 25px 30px 0 50px; position: relative; z-index: 10;">
+        <div style="display: flex; align-items: center; gap: 15px; height: 60px;">
+            <img src="logo.jpeg" alt="Logo" style="height: 100%; width: auto; object-fit: contain;">
+            <div style="display: flex; flex-direction: column; justify-content: center; height: 100%; border-right: 1px solid rgba(255,255,255,0.5); padding-right: 15px;">
+                <h1 style="margin: 0; font-size: 1.6rem; letter-spacing: 3px; font-weight: normal; line-height: 1;">OCCUPY</h1>
+                <p style="margin: 5px 0 0 0; font-size: 0.85rem; letter-spacing: 2px; line-height: 1;">coffee</p>
+            </div>
+            <div style="display: flex; justify-content: center; gap: 25px; align-items: center; padding-left: 10px;">
+                <a href="https://www.instagram.com/occupy_coffee/" target="_blank" style="transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'"><img src="ig.png" alt="Instagram" style="width: 22px; height: 22px; border-radius: 5px;"></a>
+                <a href="https://www.facebook.com/share/1S7cgUZ14W/" target="_blank" style="transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'"><img src="fb.png" alt="Facebook" style="width: 22px; height: 22px; border-radius: 5px;"></a>
+                <a href="https://www.tiktok.com/@occupy_coffee" target="_blank" style="transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'"><img src="tiktok.png" alt="TikTok" style="width: 22px; height: 22px; border-radius: 5px;"></a>
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 20px; font-weight: bold; letter-spacing: 1.5px; font-size: 0.8rem; text-transform: uppercase;">
+            <a onclick="goToPage('index.html')" style="text-decoration: none; color: white; cursor: pointer; border-bottom: 1px solid transparent; transition: 0.3s;" onmouseover="this.style.borderColor='white'" onmouseout="this.style.borderColor='transparent'">Home</a>
+            <a onclick="goToPage('about.html')" style="text-decoration: none; color: white; cursor: pointer; border-bottom: 1px solid transparent; transition: 0.3s;" onmouseover="this.style.borderColor='white'" onmouseout="this.style.borderColor='transparent'">About</a>
+            <a onclick="goToPage('menu.html')" style="text-decoration: none; color: white; cursor: pointer; border-bottom: 1px solid white;">Menu</a>
+            <a onclick="goToPage('gallery.html')" style="text-decoration: none; color: white; cursor: pointer; border-bottom: 1px solid transparent; transition: 0.3s;" onmouseover="this.style.borderColor='white'" onmouseout="this.style.borderColor='transparent'">Gallery</a>
+            <a onclick="goToPage('team.html')" style="text-decoration: none; color: white; cursor: pointer; border-bottom: 1px solid transparent; transition: 0.3s;" onmouseover="this.style.borderColor='white'" onmouseout="this.style.borderColor='transparent'">Our Team</a>
+        </div>
+    </div>
+
+    <div id="viewGrid" style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; margin-top: -20px; position: relative; z-index: 1;">
+        
+        <div class="anim-title-drop exit-anim" style="text-align: center; margin-bottom: 20px;">
+            <h2 style="font-size: 2rem; margin: 0; letter-spacing: 4px; font-weight: normal; text-transform: uppercase;">Our Best Seller</h2>
+            <p style="margin: 5px 0 0 0; font-size: 0.8rem; letter-spacing: 1px; opacity: 0.8;">Pilihan terbaik untuk menemani harimu di Occupy Space</p>
+        </div>
+
+        <div style="display: flex; gap: 30px;">
+            <div class="menu-card anim-slide-left exit-anim" onclick="openDetail('Coconut Matcha Foam', 'It blends earthy matcha with a fluffy whipped coconut milk layer, beautifully on top of refreshing coconut water. Best served with ice!.', 'best 1.jpg')">
+                <img src="best 1.jpg" alt="Signature Latte"><div class="menu-label">COCONUT MATCHA FOAM</div>
+            </div>
+            <div class="menu-card anim-slide-left exit-anim" style="animation-delay: 0.1s;" onclick="openDetail('Americano Suite', 'Fresh and unique! The combination of coffee. Sweet and sour flavors in this peach coffee produces a refreshing and energizing taste.', 'best 2.jpg')">
+                <img src="best 2.jpg" alt="AMERICANO SUITE"><div class="menu-label">AMERICANO SUITE</div>
+            </div>
+            <div class="menu-card anim-slide-right exit-anim" style="animation-delay: 0.1s;" onclick="openDetail('Cold Brew', 'Is a method of brewing coffe where coarsely coffe is steeped in cold or room temperature water for an ertended period, typically 12-24 hours. This process ertracts a smoother, less acidic, and often sweeter coffe concentrate compared to traditional hot brewing method.', 'best 3.jpg')">
+                <img src="best 3.jpg" alt="Coffee Klepon"><div class="menu-label">COLD BREW</div>
+            </div>
+            <div class="menu-card anim-slide-right exit-anim" onclick="openDetail('Strawberry Matcha Foam', 'Strawberry matcha foam is a delicious and refreshing drink that combines the sweet and fruity flavor of strawberries with the rich and earthy taste of matcha green tea.', 'best 4.jpg')">
+                <img src="best 4.jpg" alt="Aidil Signature"><div class="menu-label">STRAWBERRY MATCHA FOAM</div>
+            </div>
+        </div>
+
+        <div class="menu-list-container anim-fade-blur exit-anim">
+            <div class="menu-column">
+                <h3 class="menu-category">Superior</h3>
+                <div class="menu-item-row"><span>Black Coffee</span><span>18k</span></div>
+                <div class="menu-item-row"><span>Coffee Latte</span><span>20k/22k</span></div>
+                <div class="menu-item-row"><span>Cappucino</span><span>20k/22k</span></div>
+                <div class="menu-item-row"><span>Sanger Occupy</span><span>18k</span></div>
+                <div class="menu-item-row"><span>Palm Sugar</span><span>18k</span></div>
+                <div class="menu-item-row" style="margin-bottom: 0;"><span>Latte Flavor</span><span>25k</span></div>
+                <span class="menu-desc">(Caramel, Vanilla, Hazelnut)</span>
+                <div class="menu-item-row"><span>Caramel Macchiato</span><span>28k</span></div>
+                <div class="menu-item-row"><span>Coffee Mocha</span><span>25k</span></div>
+                <div class="menu-item-row"><span>Coffee Klepon</span><span>28k</span></div>
+            </div>
+            <div class="menu-column">
+                <h3 class="menu-category">Deluxe</h3>
+                <div class="menu-item-row"><span>Matcha Latte</span><span>25k</span></div>
+                <div class="menu-item-row"><span>Strawberry Matcha</span><span>28k</span></div>
+                <div class="menu-item-row"><span>Coconut Matcha</span><span>28k</span></div>
+                <div class="menu-item-row"><span>Lemon Tea</span><span>18k</span></div>
+                <div class="menu-item-row"><span>Lychee Tea</span><span>20k</span></div>
+                <div class="menu-item-row"><span>Strawberry Tea</span><span>20k</span></div>
+                <div class="menu-item-row"><span>Chocolate</span><span>23k</span></div>
+                <div class="menu-item-row"><span>Red Velvet</span><span>23k</span></div>
+            </div>
+            <div class="menu-column">
+                <h3 class="menu-category">Suite</h3>
+                <div class="menu-item-row" style="margin-bottom: 0;"><span>Aidil</span><span>25k</span></div>
+                <span class="menu-desc">(Espresso + Tea + Strawberry)</span>
+                <div class="menu-item-row" style="margin-bottom: 0;"><span>Americano Suite</span><span>25k</span></div>
+                <span class="menu-desc">(Espresso + Peach)</span>
+                <div class="menu-item-row"><span>Original Cold Brew</span><span>25k</span></div>
+                <div class="menu-item-row" style="margin-bottom: 0;"><span>Ngeblank</span><span>28k</span></div>
+                <span class="menu-desc">(Espresso + Orange + Cream)</span>
+                <div class="menu-item-row" style="margin-bottom: 0;"><span>Monkey D Luffy</span><span>28k</span></div>
+                <span class="menu-desc">(Cold Brew + Strawberry)</span>
+                <div class="menu-item-row" style="margin-bottom: 0;"><span>Marco the Phoenix</span><span>28k</span></div>
+                <span class="menu-desc">(Cold Brew + Pineapple)</span>
+                <div class="menu-item-row" style="margin-bottom: 0;"><span>Tony Tony Chopper</span><span>28k</span></div>
+                <span class="menu-desc">(Cold Brew + Peach)</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="viewDetail" style="
+        opacity: 0; visibility: hidden; transition: opacity 0.4s ease, visibility 0.4s ease;
+        position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+        background: rgba(100, 0, 0, 0.4); backdrop-filter: blur(8px); z-index: 999; 
+        display: flex; align-items: center; justify-content: center;
+    ">
+        <div id="modalBox" style="
+            display: flex; gap: 25px; width: 60%; max-width: 750px; height: 40vh;
+            transform: scale(0.8); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative;
+        ">
+            <button onclick="closeDetail()" style="position: absolute; top: 15px; right: 20px; background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer; opacity: 0.7; z-index: 10; transition: 0.3s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.7'">&times;</button>
+            <div style="flex: 0.8; height: 100%;">
+                <img id="detailImg" src="" alt="Menu Image" style="width: 100%; height: 100%; object-fit: cover; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.4);">
+            </div>
+            <div style="flex: 1.2; background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(12px); border-radius: 15px; padding: 30px 25px 25px 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); border: 1px solid rgba(255, 255, 255, 0.15); display: flex; flex-direction: column;">
+                <div style="background: rgba(138, 0, 0, 0.4); padding: 10px; border-radius: 8px; text-align: center; margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.1);">
+                    <h3 id="detailTitle" style="font-size: 1.6rem; margin: 0; letter-spacing: 1px;">Nama Kopi</h3>
+                </div>
+                <div class="scrollable-text" style="flex-grow: 1; overflow-y: auto; padding-right: 15px;">
+                    <p id="detailDesc" style="line-height: 1.6; font-size: 0.95rem; opacity: 0.9; margin-top: 0;"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div style="position: absolute; bottom: 20px; width: 100%; text-align: center; font-size: 0.75rem; letter-spacing: 1px; opacity: 0.8; z-index: 10;">
+        Jl. Sei Serayu No. 94, Babura Sunggal, Medan | Buka Setiap Hari: 13:00 - 23:00
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

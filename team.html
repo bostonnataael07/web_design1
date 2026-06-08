@@ -1,0 +1,97 @@
+<head>
+    <link rel="icon" type="image/jpeg" href="logo.jpeg">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Team - OCCUPY COFFEE</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body style="
+    margin: 0; padding: 0; background: linear-gradient(rgba(170, 10, 10, 0.85), rgba(100, 0, 0, 0.95)), url('bg-kopi.jpg') center/cover no-repeat;
+    background-color: #8a0000; height: 100vh; overflow: hidden; font-family: 'Times New Roman', serif;
+    color: white; display: flex; flex-direction: column;
+">
+
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: 25px 30px 0 50px; position: relative; z-index: 10;">
+        <div style="display: flex; align-items: center; gap: 15px; height: 60px;">
+            <img src="logo.jpeg" alt="Logo" style="height: 100%; width: auto; object-fit: contain;">
+            <div style="display: flex; flex-direction: column; justify-content: center; height: 100%; border-right: 1px solid rgba(255,255,255,0.5); padding-right: 15px;">
+                <h1 style="margin: 0; font-size: 1.6rem; letter-spacing: 3px; font-weight: normal; line-height: 1;">OCCUPY</h1>
+                <p style="margin: 5px 0 0 0; font-size: 0.85rem; letter-spacing: 2px; line-height: 1;">coffee</p>
+            </div>
+            <div style="display: flex; justify-content: center; gap: 25px; align-items: center; padding-left: 10px;">
+                <a href="https://www.instagram.com/occupy_coffee/" target="_blank" style="transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'"><img src="ig.png" alt="Instagram" style="width: 22px; height: 22px; border-radius: 5px;"></a>
+                <a href="https://www.facebook.com/share/1S7cgUZ14W/" target="_blank" style="transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'"><img src="fb.png" alt="Facebook" style="width: 22px; height: 22px; border-radius: 5px;"></a>
+                <a href="https://www.tiktok.com/@occupy_coffee" target="_blank" style="transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'"><img src="tiktok.png" alt="TikTok" style="width: 22px; height: 22px; border-radius: 5px;"></a>
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 20px; font-weight: bold; letter-spacing: 1.5px; font-size: 0.8rem; text-transform: uppercase;">
+            <a onclick="goToPage('index.html')" style="text-decoration: none; color: white; cursor: pointer; border-bottom: 1px solid transparent; transition: 0.3s;" onmouseover="this.style.borderColor='white'" onmouseout="this.style.borderColor='transparent'">Home</a>
+            <a onclick="goToPage('about.html')" style="text-decoration: none; color: white; cursor: pointer; border-bottom: 1px solid transparent; transition: 0.3s;" onmouseover="this.style.borderColor='white'" onmouseout="this.style.borderColor='transparent'">About</a>
+            <a onclick="goToPage('menu.html')" style="text-decoration: none; color: white; cursor: pointer; border-bottom: 1px solid transparent; transition: 0.3s;" onmouseover="this.style.borderColor='white'" onmouseout="this.style.borderColor='transparent'">Menu</a>
+            <a onclick="goToPage('gallery.html')" style="text-decoration: none; color: white; cursor: pointer; border-bottom: 1px solid transparent; transition: 0.3s;" onmouseover="this.style.borderColor='white'" onmouseout="this.style.borderColor='transparent'">Gallery</a>
+            <a onclick="goToPage('team.html')" style="text-decoration: none; color: white; cursor: pointer; border-bottom: 1px solid white; transition: 0.3s;" onmouseover="this.style.borderColor='white'" onmouseout="this.style.borderColor='transparent'">Our Team</a>
+        </div>
+    </div>
+
+    <div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: 40px; position: relative; z-index: 1;">
+        
+        <div class="anim-title-drop exit-anim" style="text-align: center; margin-bottom: 40px;">
+            <h2 style="font-size: 2.5rem; margin: 0; letter-spacing: 5px; font-weight: normal; text-transform: uppercase;">Meet Our Team</h2>
+            <p style="margin: 5px 0 0 0; font-size: 0.9rem; letter-spacing: 1px; opacity: 0.8;">Orang-orang kreatif di balik layar Occupy</p>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; max-width: 1100px;">
+            <div class="team-card anim-slide-left exit-anim" onclick="openTeam('Boston Natanael Gabe Siregar', '18 Tahun', 'Fullstack Developer', 'Aku akan menjadi Fullstack Engineer paling hebat, dattebayo!', 'boston2.png')">
+                <a href="https://instagram.com/" target="_blank" class="ig-link" onclick="event.stopPropagation()"><img src="ig.png" alt="IG"></a>
+                <img src="boston1.png" alt="Boston">
+                <p class="team-name">Boston Siregar</p>
+                <p class="team-position">Fullstack Developer</p>
+            </div>
+            <div class="team-card anim-slide-left exit-anim" style="animation-delay: 0.1s;" onclick="openTeam('Farrel Bastan Ginting', '19 Tahun', 'UI/UX Designer', 'Kopi yang enak dibuat dengan cinta dan kesabaran.', 'farrel cuki.jpeg')">
+                <a href="https://instagram.com/" target="_blank" class="ig-link" onclick="event.stopPropagation()"><img src="ig.png" alt="IG"></a>
+                <img src="farrel cuki.jpeg" alt="farrel">
+                <p class="team-name">Farrel Ginting</p>
+                <p class="team-position">UI/UX Designer</p>
+            </div>
+            <div class="team-card anim-slide-right exit-anim" style="animation-delay: 0.1s;" onclick="openTeam('Mario Simorangkir', '30 Tahun', 'Owner', 'Semua orang bertumbuh, entah itu negatif atau positif, semua tergantung sudut pandang kamu.', 'owner.jpeg')">
+                <a href="https://instagram.com/" target="_blank" class="ig-link" onclick="event.stopPropagation()"><img src="ig.png" alt="IG"></a>
+                <img src="owner.jpeg" alt="mario">
+                <p class="team-name">Mario Simorangkir</p>
+                <p class="team-position">Owner</p>
+            </div>
+            <div class="team-card anim-slide-right exit-anim" onclick="openTeam('Dhenil', '20 Tahun', 'Barista', 'Manusia bebas berekspresi entah itu ditunjukkan dari style atau pola pikir.', 'barista.jpeg')">
+                <a href="https://instagram.com/" target="_blank" class="ig-link" onclick="event.stopPropagation()"><img src="ig.png" alt="IG"></a>
+                <img src="barista.jpeg" alt="Dhenil">
+                <p class="team-name">Dhenil</p>
+                <p class="team-position">Barista</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="viewTeamDetail" style="
+        opacity: 0; visibility: hidden; transition: opacity 0.4s ease, visibility 0.4s ease;
+        position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+        background: rgba(80, 0, 0, 0.6); backdrop-filter: blur(8px); 
+        z-index: 999; display: flex; align-items: center; justify-content: center;
+    ">
+        <div id="teamModalBox" class="ktp-modal">
+            <button onclick="closeTeam()" style="position: absolute; top: 15px; right: 20px; background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer; opacity: 0.7;">&times;</button>
+            <div class="ktp-img-container"><img id="teamImg" src="" alt="Profile KTP"></div>
+            <div class="ktp-info-container">
+                <div class="ktp-row"><span class="ktp-label">Nama Lengkap</span><span class="ktp-value" id="teamName">Nama</span></div>
+                <div class="ktp-row"><span class="ktp-label">Identitas</span><span class="ktp-value" id="teamAge">Umur</span></div>
+                <div class="ktp-row"><span class="ktp-label">Pekerjaan</span><span class="ktp-value" id="teamRole">Status</span></div>
+                <div style="margin-top: 10px; background: rgba(0,0,0,0.2); padding: 15px; border-radius: 10px; font-style: italic; font-size: 0.9rem; opacity: 0.9;"><span id="teamQuote">"Pesan Singkat"</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="fade-blur-in exit-anim" style="position: absolute; bottom: 20px; width: 100%; text-align: center; font-size: 0.75rem; letter-spacing: 1px; opacity: 0.8; z-index: 10;">
+        Jl. Sei Serayu No. 94, Babura Sunggal, Medan | Buka Setiap Hari: 13:00 - 23:59
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
